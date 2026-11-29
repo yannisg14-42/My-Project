@@ -4,17 +4,17 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-# ---- Global constants
+# |-- GLOBAL CONSTANTS --|
 HEADER: str = "=== Code Nexus - Data Processor ==="
 
 
-# ---- Code
+# |-- CODE --|
 class DataError(Exception):
 
     def __init__(self, message: str = "Unknown DataError!") -> None:
         super().__init__(message)
 
-
+# |-- PARENT CLASS --|
 class DataProcessor(ABC):
 
     def __init__(self) -> None:
@@ -36,7 +36,7 @@ class DataProcessor(ABC):
         oldest_value: tuple[int, str] = self._data_holder.pop(0)
         return oldest_value
 
-
+# |-- CHILD CLASSES --|
 class NumericProcessor(DataProcessor):
     def __init__(self) -> None:
         super().__init__()
@@ -134,6 +134,7 @@ class LogProcessor(DataProcessor):
             self._counter += 1
 
 
+# |-- MAIN --|
 def main() -> None:
 
     proc = NumericProcessor()
@@ -141,7 +142,8 @@ def main() -> None:
     print("Testing Numeric Processor...")
 
     print(f" Trying to validate input '42': {proc.validate(42)}")
-    print(f" Trying to validate input 'Hello': {proc.validate("Hello")}")
+
+    print(f" Trying to validate input 'Hello': {proc.validate('Hello')}")
 
     print(" Test invalid ingestion of string 'foo' without prior validation:")
 
@@ -151,18 +153,18 @@ def main() -> None:
     except DataError as e:
         print(f" Got exception: {e}")
 
-    test_list_num: list[int | float] = [1, 2, 3, 4, 12.4, 34.5, 238.55]
+    test_list_num: list[int | float] = [1, 2, 3, 4, 5]
 
     proc.ingest(test_list_num)
 
     print(f" Processing data: {test_list_num}")
-    print(f" Extracting {len(test_list_num)} values...")
 
-    for _ in range(len(test_list_num)):
+    print(" Extracting 3 values...")
+
+    for _ in range(3):
         rank, value = proc.output()
 
         print(f" Numeric value {rank}: {value}")
-
     print()
 
     proc_1 = TextProcessor()
@@ -176,14 +178,15 @@ def main() -> None:
     proc_1.ingest(test_list_str)
 
     print(f" Processing data: {test_list_str}")
-    print(f" Extracting {len(test_list_str)} values...")
 
-    for _ in range(len(test_list_str)):
+    print(" Extracting 1 value...")
+
+    for _ in range(1):
         rank, value = proc_1.output()
 
         print(f" Text value {rank}: {value}")
-
     print()
+
     proc_2 = LogProcessor()
 
     print("Testing Log Processor...")
@@ -198,6 +201,7 @@ def main() -> None:
     proc_2.ingest(test_list_dict)
 
     print(f" Processing data: {test_list_dict}")
+
     print(f" Extracting {len(test_list_dict)} values...")
 
     for _ in range(len(test_list_dict)):
@@ -206,7 +210,7 @@ def main() -> None:
         print(f" Log entry {rank}: {value}")
 
 
-# ---- Import guard
+# |-- IMPORT GUARD --|
 if __name__ == "__main__":
     # This line runs the block of code if we call the program DIRECTLY,
     # but will not do so, if we importing it.
