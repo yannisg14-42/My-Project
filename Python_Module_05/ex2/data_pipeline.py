@@ -237,13 +237,13 @@ def main() -> None:
     stream.print_processors_stats()
     print()
 
-    print("Registering Numeric Processor")
+    print("Registering Processors")
 
-    num_proc = NumericProcessor()
+    stream.register_processor(NumericProcessor())
+    stream.register_processor(TextProcessor())
+    stream.register_processor(LogProcessor())
 
-    stream.register_processor(num_proc)
-
-    batch: list[Any] = [
+    first_batch: list[Any] = [
         'Hello world',
         [3.14, -1, 2.71],
         [
@@ -255,50 +255,37 @@ def main() -> None:
         42,
         ['Hi', 'five'],
     ]
-    print()
 
-    print(f"Send first batch of data on stream: {batch}")
+    print(f"Send first batch of data on stream: {first_batch}")
 
-    stream.process_stream(batch)
-
-    stream.print_processors_stats()
-    print()
-
-    print("Registering other data processors")
-
-    text_proc = TextProcessor()
-
-    log_proc = LogProcessor()
-
-    stream.register_processor(text_proc)
-
-    stream.register_processor(log_proc)
-
-    print("Send the same batch again")
-
-    stream.process_stream(batch)
+    stream.process_stream(first_batch)
 
     stream.print_processors_stats()
     print()
-
-    print(
-          "Consume some elements from the data processors: "
-          "Numeric 3, Text 2, Log 1"
-    )
-
-    for _ in range(3):
-        num_proc.output()
-
-    for _ in range(2):
-        text_proc.output()
-
-    log_proc.output()
-
-    stream.print_processors_stats()
 
     print("Send 3 processed data from each processor to a CSV plugin:")
 
     stream.output_pipeline(3, CSVExportPlugin())
+
+    stream.print_processors_stats()
+    print()
+
+    second_batch: list[Any] = [
+        21,
+        ['I love AI', 'LLMs are wonderful', 'Stay healthy'],
+        [
+            {'log_level': 'ERROR',
+             'log_message': '500 server crash'},
+            {'log_level': 'NOTICE',
+             'log_message': 'Certificate expires in 10 days'},
+        ],
+        [32, 42, 64, 84, 128, 168],
+        'World hello',
+    ]
+
+    print(f"Send another batch of data: {second_batch}")
+
+    stream.process_stream(second_batch)
 
     stream.print_processors_stats()
     print()

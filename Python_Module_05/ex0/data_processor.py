@@ -14,6 +14,7 @@ class DataError(Exception):
     def __init__(self, message: str = "Unknown DataError!") -> None:
         super().__init__(message)
 
+
 # |-- PARENT CLASS --|
 class DataProcessor(ABC):
 
@@ -35,6 +36,7 @@ class DataProcessor(ABC):
 
         oldest_value: tuple[int, str] = self._data_holder.pop(0)
         return oldest_value
+
 
 # |-- CHILD CLASSES --|
 class NumericProcessor(DataProcessor):

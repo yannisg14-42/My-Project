@@ -4,7 +4,7 @@
 # |-- GLOBAL CONSTANTS --|
 TITLE: str = "=== Kaboom 1 ==="
 IMPORTING: str = "Access to alchemy/grimoire/dark_spellbook.py directly"
-TESTING: str = "Testing import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION"
+TESTING: str = "Test import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION"
 
 
 # |-- CODE --|
