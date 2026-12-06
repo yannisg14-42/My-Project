@@ -1,0 +1,21 @@
+[project]
+name = "ex1"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Yannis",email = "sgarba@student.42berlin.de"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pandas (>=2.0)",
+    "numpy (>=1.26)",
+    "matplotlib (>=3.8)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
