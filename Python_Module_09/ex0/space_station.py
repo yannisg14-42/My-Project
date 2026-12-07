@@ -37,11 +37,11 @@ class SpaceStation(BaseModel):
 def main() -> None:
 
     test = SpaceStation(
-        station_id="AOS",
-        name="Aoi Sora",
-        crew_size=14,
-        power_level=67.7,
-        oxygen_level=100.0,
+        station_id="ISS001",
+        name="Internationa Space Station",
+        crew_size=6,
+        power_level=85.5,
+        oxygen_level=92.3,
         last_maintenance=datetime.now(),
         is_operational=True,
         notes=None
@@ -61,8 +61,6 @@ def main() -> None:
 
     oxygen = test.oxygen_level
 
-    date = test.last_maintenance
-
     status_check = test.is_operational
 
     if status_check:
@@ -77,7 +75,6 @@ def main() -> None:
         f"Crew: {crew} people\n"
         f"Power: {power}%\n"
         f"Oxygen: {oxygen}%\n"
-        f"Maintenance: {date}\n"
         f"Status: {status}"
     )
 
